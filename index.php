@@ -26,4 +26,33 @@ function initTableauEmployes():array{
         ]
     ];
 }
-initTableauEmployes();
+$employes = initTableauEmployes();
+
+// recuperer la liste des dep sans doublons
+
+function estPresent(array $tableau,string $element):bool{
+    foreach ($tableau as $dep) {
+        if($dep['nom'] === $element)
+            {
+                return true;
+            }
+    }
+    return false;
+}
+
+function ajouteDepartement(array &$tableau, array $dep):void{
+    array_push($tableau,$dep);
+}
+
+function listeDepartement($employes):array{
+    $departements = [];
+    foreach ($employes as $employe) {
+        if (!estPresent($departements,$employe['departement']['nom'])) {
+            ajouteDepartement($departements,$employe['departement']);
+        }
+    }
+    return $departements;
+}
+
+$de = listeDepartement($employes);
+print_r($de);
